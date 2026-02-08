@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="testJavafx.Fenetre2Controller">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    
+    <Label fx:id="labelTitre" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+    
+    <HBox spacing="10.0" alignment="CENTER">
+        <TextField fx:id="textField" promptText="Entrez du texte..." 
+                   prefWidth="200.0" />
+        <Button text="Afficher" onAction="#afficherTexte" />
+    </HBox>
+    
+    <Label fx:id="labelResultat" style="-fx-text-fill: blue;" />
+    
+    <Button fx:id="btnFermer" text="Fermer cette fenêtre" 
+            onAction="#fermerFenetre" 
+            style="-fx-font-size: 12px;" />
+</VBox>

@@ -1,8 +1,8 @@
 package visiteur;
 
-import reseau.Machine;
-import reseau.Reseau;
-import reseau.Switch;
+import metier.Machine;
+import metier.Reseau;
+import metier.Switch;
 
 /**
  * Interface représentant un visiteur dans le pattern Visiteur.

@@ -1,4 +1,4 @@
-package reseau;
+package metier;
 
 import visiteur.Element;
 import visiteur.VisiteurElement;
