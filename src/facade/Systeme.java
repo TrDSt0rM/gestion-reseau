@@ -10,6 +10,7 @@ import observer.Observer;
 import reseau.Reseau;
 import reseau.UsineListeReseau;
 import reseau.UsineReseau;
+import verification.ErreurReseau;
 import verification.VerifierReseau;
 import visiteur.AffichageElement;
 import visiteur.AffichageElementBis;
@@ -102,15 +103,17 @@ public class Systeme implements Subject {
    * @param nbMachine le nombre de machine dans le réseau
    * @return <code>true</code> si le réseau a été créé, <code>false</code> sinon
    */
-  public boolean ajouterReseau(String nomReseau, Integer[] adresseReseau, int masque, int nbSwitch,
+  public ErreurReseau ajouterReseau(String nomReseau, Integer[] adresseReseau, int masque, int nbSwitch,
       int nbMachine) {
     Reseau monReseau =
         usineReseau.createReseau(nomReseau, adresseReseau, masque, nbSwitch, nbMachine);
-    if (VerifierReseau.verificationReseau(monReseau)) {
+    ErreurReseau reponse = VerifierReseau.verificationReseau(monReseau);
+    if (reponse.equals(ErreurReseau.AUCUNE_ERREUR)) {
       this.currentReseau = monReseau;
-      return mesReseaux.add(monReseau);
+      mesReseaux.add(monReseau);
+      return reponse;
     }
-    return false;
+    return reponse;
   }
 
   /**
@@ -119,7 +122,7 @@ public class Systeme implements Subject {
    * @param nomFichier le nom du fichier JSON
    * @return <code>true</code> si les réseaux ont été créé, <code>false</code> sinon
    */
-  public boolean ajouterListeReseau(File nomFichier) {
+  public ErreurReseau ajouterListeReseau(File nomFichier) {
     try {
       List<Reseau> reseauxCrees = usineListeReseau.createListeReseau(nomFichier);
       
@@ -127,15 +130,18 @@ public class Systeme implements Subject {
       List<Reseau> reseauVerifier = new ArrayList<Reseau>();
       reseauVerifier.addAll(reseauxCrees);
       reseauVerifier.addAll(mesReseaux);
-      if (VerifierReseau.verificationReseau(reseauVerifier)) {
+      
+      ErreurReseau reponse = VerifierReseau.verificationReseau(reseauVerifier); 
+      if (reponse.equals(ErreurReseau.AUCUNE_ERREUR)) {
         this.currentReseau = reseauxCrees.get(0);
-        return mesReseaux.addAll(reseauxCrees);
+        mesReseaux.addAll(reseauxCrees);
+        return reponse;
       }
-      return false;
+      return reponse;
     } catch (FileNotFoundException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
-      return false;
+      return ErreurReseau.FICHIER_INDISPONIBLE;
     }
   }
 

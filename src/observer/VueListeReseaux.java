@@ -3,7 +3,7 @@ package observer;
 /**
  * 
  */
-public class VueListeResaux implements Observer {
+public class VueListeReseaux implements Observer {
 
   @Override
   public void update() {

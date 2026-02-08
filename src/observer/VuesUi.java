@@ -1,4 +1,4 @@
-package ui;
+package observer;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class BasketballUI extends Application {
+public class VuesUi extends Application {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {

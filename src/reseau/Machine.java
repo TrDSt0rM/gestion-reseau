@@ -28,7 +28,7 @@ public class Machine implements Element {
   public Integer getNumeroIp() {
     return numeroIp;
   }
-
+  
   public String getNom() {
     return nom;
   }
@@ -38,7 +38,7 @@ public class Machine implements Element {
   }
 
   /**
-   * Créer une machine avec tous ses attributs.
+   * Créer une machine avec tous ses attributs. 
    *
    * @param numeroIp le numéro de l'adresse Ip de la machine (128-255)
    * @param nom le nom de la machine
@@ -58,13 +58,12 @@ public class Machine implements Element {
    * @param numeroIp le numero de l'adresse IP
    */
   public Machine(Integer numeroIp, Switch monSwitch) {
-    super();
-    new Machine(numeroIp, "Machine" + numeroIp, monSwitch);
+    this(numeroIp, "Machine" + numeroIp, monSwitch);
   }
 
   @Override
   public String applique(VisiteurElement unVisiteur) {
     return unVisiteur.agitSur(this);
   }
-  
+
 }

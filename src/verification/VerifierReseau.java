@@ -32,25 +32,25 @@ public class VerifierReseau {
    * @return <code>true</code> si l'adresse est valide et pas encore utilisée, <code>false</code>
    *         sinon
    */
-  private boolean adresseReseauValide(Integer[] adresseReseau, List<Reseau> mesReseaux) {
+  private ErreurReseau adresseReseauValide(Integer[] adresseReseau, List<Reseau> mesReseaux) {
     List<Reseau> lesReseaux = mesReseaux;
     if (adresseReseau.length != tailleAdresseIPV4) {
-      return false;
+      return ErreurReseau.ADRESSE_TAILLE_INVALIDE;
     } else {
       for (int i = 0; i < tailleAdresseIPV4; i++) {
         if (adresseReseau[i] < 0 || adresseReseau[i] > 255) {
-          return false;
+          return ErreurReseau.OCTET_HORS_LIMITE;
         }
       }
       for (Reseau r : lesReseaux) {
         Integer[] adresseOctet = r.getAdresseOctet();
         if (adresseOctet[0] == adresseReseau[0] || adresseOctet[1] == adresseReseau[1]
             || adresseOctet[2] == adresseReseau[2]) {
-          return false;
+          return ErreurReseau.ADRESSE_DEJA_UTILISEE;
         }
       }
     }
-    return true;
+    return ErreurReseau.AUCUNE_ERREUR;
   }
 
   /**
@@ -59,11 +59,11 @@ public class VerifierReseau {
    * @param masque le masque à vérifier
    * @return <code>true</code> si le masque est valide, <code>false</code> sinon
    */
-  public static boolean verifierMasque(int masque) {
+  public static ErreurReseau verifierMasque(int masque) {
     if (masque != 16 && masque != 24 && masque != 25) {
-      return false;
+      return ErreurReseau.MASQUE_INVALIDE;
     }
-    return true;
+    return ErreurReseau.AUCUNE_ERREUR;
   }
 
   /**
@@ -72,20 +72,21 @@ public class VerifierReseau {
    * @param monReseau le réseau à vérifier
    * @return <code>true</code> si le réseau est valide, <code>false</code> sinon
    */
-  public static boolean verificationReseau(Reseau monReseau) {
-    if (!verifierMasque(monReseau.getMasqueSousReseau())) {
-      return false;
+  public static ErreurReseau verificationReseau(Reseau monReseau) {
+    ErreurReseau reponse = verifierMasque(monReseau.getMasqueSousReseau());
+    if (! reponse.equals(ErreurReseau.AUCUNE_ERREUR)) { // il y a eu une erreur
+      return reponse;
     }
     if (monReseau.getLesSwitchs().size() == 0) {
-      return false;
+      return ErreurReseau.AUCUN_SWITCH;
     }
     if (monReseau.getLesMachines().size() == 0) {
-      return false;
+      return ErreurReseau.AUCUNE_MACHINE;
     }
     if (monReseau.getAdresseOctet().length != tailleAdresseIPV4) {
-      return false;
+      return ErreurReseau.ADRESSE_TAILLE_INVALIDE;
     }
-    return true;
+    return ErreurReseau.AUCUNE_ERREUR;
   }
 
   /**
@@ -94,11 +95,12 @@ public class VerifierReseau {
    * @param mesReseaux les réseaux à vérifier
    * @return <code>true</code> si les réseaux sont valides, <code>false</code> sinon
    */
-  public static boolean verificationReseau(List<Reseau> mesReseaux) {
+  public static ErreurReseau verificationReseau(List<Reseau> mesReseaux) {
     // vérifie que chaque réseau est valide
     for (Reseau reseau : mesReseaux) {
-      if (!verificationReseau(reseau)) {
-        return false;
+      ErreurReseau reponse = verificationReseau(reseau);
+      if (! reponse.equals(ErreurReseau.AUCUNE_ERREUR)) { // S'il y a une erreur
+        return reponse;
       }
     }
     // vérifie que les adresses réseaux de chaque réseau sont uniques.
@@ -108,11 +110,11 @@ public class VerifierReseau {
         Integer[] adresse2 = mesReseaux.get(j).getAdresseOctet();
         if (adresse1[0] == adresse2[0] && adresse1[1] == adresse2[1] && adresse1[2] == adresse2[2]
             && adresse1[3] == adresse2[3]) {
-          return false;
+          return ErreurReseau.ADRESSES_RESEAU_DUPLIQUEES;
         }
       }
     }
-    return true;
+    return ErreurReseau.AUCUNE_ERREUR;
   }
 
 }
