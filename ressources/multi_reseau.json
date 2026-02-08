@@ -1,0 +1,28 @@
+{
+  "reseau1": {
+    "nom": "Salle TP A",
+    "adresse": [192, 168, 1, 0],
+    "masque": 24,
+    "nombreMachine": 30
+  },
+  "reseau2": {
+    "nom": "Salle TP B",
+    "adresse": [192, 168, 2, 0],
+    "masque": 24,
+    "nombreMachine": 25
+  },
+  "reseau3": {
+    "nom": "Réseau Entreprise",
+    "adresse": [10, 0, 0, 0],
+    "masque": 16,
+    "nombreSwitch": 5,
+    "nombreMachine": 100
+  },
+  "reseau4": {
+    "nom": "Réseau Informatique",
+    "adresse": [172, 16, 0, 0],
+    "masque": 25,
+    "nombreSwitch": 3,
+    "nombreMachine": 50
+  }
+}

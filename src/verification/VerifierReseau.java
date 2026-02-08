@@ -1,6 +1,5 @@
 package verification;
 
-import facade.Systeme;
 import java.util.HashMap;
 import java.util.List;
 import reseau.Reseau;
@@ -18,11 +17,6 @@ public class VerifierReseau {
   private static int tailleAdresseIPV4 = 4;
 
   /**
-   * Objet d'instance Systeme pour utiliser les méthodes de la façade.
-   */
-  private static Systeme monSysteme = Systeme.getSysteme();
-
-  /**
    * HashMap pour la gestion des erreurs.
    */
   private HashMap<String, Integer> lesErreurs = new HashMap<>();
@@ -38,8 +32,8 @@ public class VerifierReseau {
    * @return <code>true</code> si l'adresse est valide et pas encore utilisée, <code>false</code>
    *         sinon
    */
-  public static boolean adresseReseauValide(Integer[] adresseReseau) {
-    List<Reseau> lesReseaux = monSysteme.getMesReseaux();
+  private boolean adresseReseauValide(Integer[] adresseReseau, List<Reseau> mesReseaux) {
+    List<Reseau> lesReseaux = mesReseaux;
     if (adresseReseau.length != tailleAdresseIPV4) {
       return false;
     } else {
@@ -80,6 +74,12 @@ public class VerifierReseau {
    */
   public static boolean verificationReseau(Reseau monReseau) {
     if (!verifierMasque(monReseau.getMasqueSousReseau())) {
+      return false;
+    }
+    if (monReseau.getLesSwitchs().size() == 0) {
+      return false;
+    }
+    if (monReseau.getLesMachines().size() == 0) {
       return false;
     }
     if (monReseau.getAdresseOctet().length != tailleAdresseIPV4) {

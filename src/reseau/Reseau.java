@@ -1,13 +1,18 @@
 package reseau;
 
+import java.util.List;
 import java.util.Set;
+import observer.Observer;
+import observer.Subject;
+import visiteur.Element;
+import visiteur.VisiteurElement;
 
 /**
  * Classe réseau qui représente un réseau et tous les appareils connectés dessus.
  *
  * @author alex.plociennik
  */
-public class Reseau {
+public class Reseau implements Element, Subject {
 
   /**
    * le nom du réseau.
@@ -37,7 +42,7 @@ public class Reseau {
   /**
    * ensemble des switchs sur le réseau.
    */
-  private Set<Switch> lesSwitchs;
+  private List<Switch> lesSwitchs;
 
   public String getNom() {
     return nom;
@@ -75,7 +80,7 @@ public class Reseau {
     return lesMachines;
   }
 
-  public Set<Switch> getLesSwitchs() {
+  public List<Switch> getLesSwitchs() {
     return lesSwitchs;
   }
 
@@ -108,7 +113,7 @@ public class Reseau {
    * @param lesSwitchs l'ensemble des switchs que contient le réseau
    */
   public Reseau(String nom, Integer[] adresse, Integer passerelle, Integer masqueSousReseau,
-      Set<Machine> lesMachines, Set<Switch> lesSwitchs) {
+      Set<Machine> lesMachines, List<Switch> lesSwitchs) {
     super();
     this.nom = nom;
     this.adresseOctet = adresse;
@@ -116,6 +121,30 @@ public class Reseau {
     this.masqueSousReseau = masqueSousReseau;
     this.lesMachines = lesMachines;
     this.lesSwitchs = lesSwitchs;
+  }
+
+  @Override
+  public void applique(VisiteurElement unVisiteur) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void attach(Observer observer) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void detach(Observer observer) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void Notify() {
+    // TODO Auto-generated method stub
+    
   }
 
 }

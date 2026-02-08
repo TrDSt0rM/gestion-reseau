@@ -1,10 +1,17 @@
 package facade;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import mediateur.MediateurSysteme;
 import reseau.Reseau;
+import reseau.UsineListeReseau;
 import reseau.UsineReseau;
+import verification.VerifierReseau;
+import visiteur.AffichageElement;
+import visiteur.AffichageElementBis;
+import visiteur.VisiteurElement;
 
 /**
  * Façade des classes de la gestion du réseau.
@@ -21,6 +28,16 @@ public class Systeme {
   private List<Reseau> mesReseaux;
 
   /**
+   * Instance d'UsineReseau pour utiliser les méthodes de la classe.
+   */
+  private UsineReseau usineReseau;
+
+  /**
+   * Instance d'UsineListeReseau pour utiliser les méthodes de la classe.
+   */
+  private UsineListeReseau usineListeReseau;
+
+  /**
    * Renvoie une copie du set des réseaux.
    *
    * @return une copie du set des réseaux
@@ -34,22 +51,32 @@ public class Systeme {
   /**
    * Constructeur de la classe.
    */
-  private Systeme() {
-    super();
+  public Systeme() {
+    this.mesReseaux = new ArrayList<>(); // Initialiser la liste
+    this.usineReseau = new UsineReseau(); // Initialiser l'usine
+    this.usineListeReseau = new UsineListeReseau(usineReseau);
   }
 
   /**
-   * Singleton de la classe Systeme.
-   *
-   * @return l'instance de systeme si elle est déjà créer ou sinon la créer et la renvoie.
+   * Afficher tous les réseaux avec la première méthode d'affichage.
    */
-  public static Systeme getSysteme() {
-    if (monSysteme == null) {
-      monSysteme = new Systeme();
+  public void afficherReseau() {
+    VisiteurElement unVisiteurAffichage = new AffichageElement();
+    for (Reseau reseau : mesReseaux) {
+      reseau.applique(unVisiteurAffichage);
     }
-    return monSysteme;
   }
-
+  
+  /**
+   * Afficher tous les réseaux avec la deuxième méthode d'affichage.
+   */
+  public void afficherReseauBis() {
+    VisiteurElement unVisiteurAffichage = new AffichageElementBis();
+    for (Reseau reseau : mesReseaux) {
+      reseau.applique(unVisiteurAffichage);
+    }
+  }
+  
   /**
    * ajouter un réseau avec tous ses attributs.
    *
@@ -62,8 +89,37 @@ public class Systeme {
    */
   public boolean ajouterReseau(String nomReseau, Integer[] adresseReseau, int masque, int nbSwitch,
       int nbMachine) {
-    return mesReseaux.add(UsineReseau.createReseau(nomReseau, adresseReseau,
-        masque, nbSwitch, nbMachine));
+    Reseau monReseau =
+        usineReseau.createReseau(nomReseau, adresseReseau, masque, nbSwitch, nbMachine);
+    if (VerifierReseau.verificationReseau(monReseau)) {
+      return mesReseaux.add(monReseau);
+    }
+    return false;
+  }
+
+  /**
+   * ajoute une liste de réseau à partir d'un fichier JSON.
+   *
+   * @param nomFichier le nom du fichier JSON
+   * @return <code>true</code> si les réseaux ont été créé, <code>false</code> sinon
+   */
+  public boolean ajouterListeReseau(File nomFichier) {
+    try {
+      List<Reseau> reseauxCrees = usineListeReseau.createListeReseau(nomFichier);
+      
+      // ajoute les réseaux pour la vérification
+      List<Reseau> reseauVerifier = new ArrayList<Reseau>();
+      reseauVerifier.addAll(reseauxCrees);
+      reseauVerifier.addAll(mesReseaux);
+      if (VerifierReseau.verificationReseau(reseauVerifier)) {
+        return mesReseaux.addAll(reseauxCrees);
+      }
+      return false;
+    } catch (FileNotFoundException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+      return false;
+    }
   }
 
   /**
@@ -73,9 +129,9 @@ public class Systeme {
    * @param nouvelleAdresse la nouvelle adresse du réseau
    * @return <code>true</code> si l'adresse du réseau a été modifiée, <code>false</code> sinon
    */
-  public boolean modifierAdresseReseau(Integer[] ancienneAdresse, Integer[] nouvelleAdresse) {
+  /*public boolean modifierAdresseReseau(Integer[] ancienneAdresse, Integer[] nouvelleAdresse) {
     return MediateurSysteme.modifierAdresseReseau(mesReseaux, ancienneAdresse, nouvelleAdresse);
-  }
+  }*/
 
   /**
    * supprime un réseau à partir de son nom.

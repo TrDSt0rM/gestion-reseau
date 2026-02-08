@@ -1,0 +1,10 @@
+{
+  "reseau1": {
+    "nom": "Salle TP Z",
+    "adresse": [192, 168, 1, 0, 12],
+    "masque": 24,
+    "nombreMachine": 30,
+    "nombreSwitch": 2,
+    "nombreVideoProjecteur": 2
+  }
+}

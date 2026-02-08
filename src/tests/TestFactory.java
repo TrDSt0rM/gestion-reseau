@@ -10,11 +10,7 @@ class TestFactory {
 
   @Test
   void testCreerUsineReseau() {
-    UsineReseau monUsine = UsineReseau.getUsineReseau();
-    UsineReseau monUsineEnDouble = UsineReseau.getUsineReseau();
-    assertTrue(monUsine != null);
-    assertTrue(monUsineEnDouble != null);
-    assertEquals(monUsine, monUsineEnDouble);
+    
   }
   
   @Test 

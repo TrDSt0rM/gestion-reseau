@@ -1,6 +1,8 @@
 package reseau;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -9,11 +11,6 @@ import java.util.Set;
  * @author alex.plociennik
  */
 public class UsineReseau {
-
-  /**
-   * variable globale du masque de sous réseau selon la notation CIDR.
-   */
-  private static Integer masqueCIDR = 24;
 
   /**
    * variable globale de l'octet de l'adresse passerelle en base 10.
@@ -41,8 +38,8 @@ public class UsineReseau {
    * créer une instance de réseau qui servira de salle de tp avec le nom du réseau et le nombre de
    * machines.
    *
-   * @param nomReseau le nom du réseau 
-   * @param adresseReseau l'adresse IPV4 du réseau  
+   * @param nomReseau le nom du réseau
+   * @param adresseReseau l'adresse IPV4 du réseau
    * @param masque le masque de sous-réseau dans le format CIDR
    * @param nbMachine le nombre de machine compris entre [1-127]
    * @return le réseau créé
@@ -50,13 +47,13 @@ public class UsineReseau {
   public Reseau createSalleTp(String nomReseau, Integer[] adresseReseau, int masque,
       int nbMachine) {
 
-    Set<Switch> lesSwitchs = new HashSet<Switch>();
+    List<Switch> lesSwitchs = new ArrayList<Switch>();
     Set<Machine> lesMachines = new HashSet<Machine>();
 
     Switch monSwitch = new Switch(10, true);
-    lesSwitchs.add(monSwitch);
-
     lesMachines = createMachines(nbMachine, 0, monSwitch);
+    monSwitch.setLesMachines(lesMachines);
+    lesSwitchs.add(monSwitch);
 
     Reseau monReseau =
         new Reseau(nomReseau, adresseReseau, adressePasserelle, masque, lesMachines, lesSwitchs);
@@ -77,19 +74,26 @@ public class UsineReseau {
   public Reseau createReseau(String nomReseau, Integer[] adresseReseau, int masque, int nbSwitch,
       int nbMachine) {
 
-    int adressePremiereMachine = 0;
-    Set<Switch> lesSwitchs = new HashSet<Switch>();
+    // List de switch pour ajouter autant de machine par switch
+    List<Switch> lesSwitchs = new ArrayList<Switch>();
+    // Set de machine pour éviter de créer plusieurs fois la même machine
     Set<Machine> lesMachines = new HashSet<Machine>();
 
     for (int i = 0; i < nbSwitch; i++) {
-      Switch monSwitch = new Switch(i, false);
-      lesSwitchs.add(monSwitch);
-      lesMachines.addAll(createMachines(nbMachine / nbSwitch, adressePremiereMachine, monSwitch));
-      adressePremiereMachine = nbMachine / nbSwitch;
+      lesSwitchs.add(new Switch(i, false));
     }
 
-    Reseau monReseau = new Reseau(nomReseau, adresseReseau, adressePasserelle, masqueCIDR,
-        lesMachines, lesSwitchs);
+    // créer toutes les machines en ajoutant, de manière equitable, autant de machine à chaque
+    // switch.
+    for (int i = 0; i < nbMachine; i++) {
+      Switch leSwitch = lesSwitchs.get(i % lesSwitchs.size());
+      Machine uneMachine = new Machine(i, leSwitch);
+      lesMachines.add(uneMachine);
+      leSwitch.ajouterMachine(uneMachine);
+    }
+
+    Reseau monReseau =
+        new Reseau(nomReseau, adresseReseau, adressePasserelle, masque, lesMachines, lesSwitchs);
 
     return monReseau;
   }

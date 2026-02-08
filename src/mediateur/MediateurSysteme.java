@@ -11,6 +11,8 @@ import verification.VerifierReseau;
  * @author alex.plociennik
  */
 public class MediateurSysteme {
+  
+  UsineReseau monUsineReseau = new UsineReseau();
 
   /**
    * ajouter un réseau avec tous ses attributs.
@@ -22,10 +24,10 @@ public class MediateurSysteme {
    * @param nbMachine le nombre de machine dans le réseau
    * @return <code>true</code> si le réseau a été créé, <code>false</code> sinon
    */
-  public static Reseau createReseau(List<Reseau> lesReseaux, String nomReseau,
+  public Reseau createReseau(List<Reseau> lesReseaux, String nomReseau,
       Integer[] adresseReseau, int masque, int nbSwitch, int nbMachine) {
     Reseau monReseau =
-        UsineReseau.createReseau(nomReseau, adresseReseau, masque, nbSwitch, nbMachine);
+        this.monUsineReseau.createReseau(nomReseau, adresseReseau, masque, nbSwitch, nbMachine);
     if (!VerifierReseau.verificationReseau(monReseau)) {
       return null;
     }
@@ -40,7 +42,7 @@ public class MediateurSysteme {
    * @param nouvelleAdresse la nouvelle adresse réseau à modifier
    * @return <code>true</code> si l'adresse du réseau a été modifiée, <code>false</code> sinon
    */
-  public static boolean modifierAdresseReseau(List<Reseau> mesReseaux, Integer[] ancienneAdresse,
+  public boolean modifierAdresseReseau(List<Reseau> mesReseaux, Integer[] ancienneAdresse,
       Integer[] nouvelleAdresse) {
     if (!VerifierReseau.adresseReseauValide(nouvelleAdresse)) {
       return false;

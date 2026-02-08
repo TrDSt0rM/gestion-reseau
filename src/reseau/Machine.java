@@ -1,11 +1,14 @@
 package reseau;
 
+import visiteur.Element;
+import visiteur.VisiteurElement;
+
 /**
  * Classe Machine qui représente une machine informatique avec ses attributs.
  *
  * @author alex.plociennik
  */
-public class Machine {
+public class Machine implements Element {
 
   /**
    * le numéro IP de la machine sur le réseau (seulement le dernier octet).
@@ -57,6 +60,11 @@ public class Machine {
   public Machine(Integer numeroIp, Switch monSwitch) {
     super();
     new Machine(numeroIp, "Machine" + numeroIp, monSwitch);
+  }
+
+  @Override
+  public void applique(VisiteurElement unVisiteur) {
+    System.out.print("Machine " + this.getNom() + " : " + this.getNumeroIp());
   }
   
 }

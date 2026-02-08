@@ -1,0 +1,8 @@
+{
+  "reseau1": {
+    "nom": "Salle TP A",
+    "adresse": [192, 168, "un", 0],
+    "masque": 16,
+    "nombreMachine": 10
+  }
+}
