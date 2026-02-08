@@ -11,11 +11,6 @@ import java.util.Set;
 public class UsineReseau {
 
   /**
-   * nombre d'octet que contient une adresse IP V4.
-   */
-  private static int tailleAdresseIPV4 = 4;
-
-  /**
    * variable globale du masque de sous réseau selon la notation CIDR.
    */
   private static Integer masqueCIDR = 24;
@@ -24,41 +19,6 @@ public class UsineReseau {
    * variable globale de l'octet de l'adresse passerelle en base 10.
    */
   private static Integer adressePasserelle = 1;
-
-  /**
-   * 
-   */
-  private UsineReseau monUsine = null;
-
-  /**
-   * Ensemble de tous les réseaux créés.
-   */
-  private Set<Reseau> mesReseaux;
-
-  /**
-   * Renvoie une copie du set des réseaux.
-   *
-   * @return une copie du set des réseaux
-   */
-  public Set<Reseau> getMesReseaux() {
-    Set<Reseau> mesReseauxCopies = new HashSet<Reseau>();
-    mesReseauxCopies.addAll(mesReseaux);
-    return mesReseauxCopies;
-  }
-
-  /**
-   * Créer l'adresse du réseau à partir du nombre de réseau créer.
-   *
-   * @return la chaîne de caractères qui représente l'adresse du réseau.
-   */
-  private Integer[] creerAdresseReseau() {
-    Integer[] adresseReseau = new Integer[tailleAdresseIPV4];
-    adresseReseau[0] = 255;
-    adresseReseau[1] = 255;
-    adresseReseau[2] = 255;
-    adresseReseau[3] = mesReseaux.size();
-    return adresseReseau;
-  }
 
   /**
    * Méthode pour créer un nombre N de machines rattachées à un switch.
@@ -78,26 +38,17 @@ public class UsineReseau {
   }
 
   /**
-   * 
-   * @param adresseReseau
-   * @return
-   */
-  private boolean adresseReseauValide (Integer[] adresseReseau) {
-    return false;
-  }
-
-  /**
    * créer une instance de réseau qui servira de salle de tp avec le nom du réseau et le nombre de
    * machines.
    *
-   * @param nomReseau le nom du réseau
+   * @param nomReseau le nom du réseau 
+   * @param adresseReseau l'adresse IPV4 du réseau  
+   * @param masque le masque de sous-réseau dans le format CIDR
    * @param nbMachine le nombre de machine compris entre [1-127]
    * @return le réseau créé
    */
-  public Reseau createSalleTp(String nomReseau, Integer[] adresseReseau, int nbMachine) {
-    if (nbMachine < 1 || nbMachine > 128 || adresseReseau.length != 4) {
-      return null;
-    }
+  public Reseau createSalleTp(String nomReseau, Integer[] adresseReseau, int masque,
+      int nbMachine) {
 
     Set<Switch> lesSwitchs = new HashSet<Switch>();
     Set<Machine> lesMachines = new HashSet<Machine>();
@@ -107,10 +58,8 @@ public class UsineReseau {
 
     lesMachines = createMachines(nbMachine, 0, monSwitch);
 
-
-    Reseau monReseau = new Reseau(nomReseau, creerAdresseReseau(), adressePasserelle, masqueCIDR,
-        lesMachines, lesSwitchs);
-    this.mesReseaux.add(monReseau);
+    Reseau monReseau =
+        new Reseau(nomReseau, adresseReseau, adressePasserelle, masque, lesMachines, lesSwitchs);
 
     return monReseau;
   }
@@ -119,24 +68,14 @@ public class UsineReseau {
    * créer une instance de réseau.
    *
    * @param nomReseau le nom du réseau
+   * @param adresseReseau l'adresse IPV4 du réseau
+   * @param masque le masque de sous-réseau dans le format CIDR
    * @param nbSwitch le nombre de switch compris entre 1 et 10 ([1-10])
    * @param nbMachine le nombre de machine compris entre 1 et 127 ([1-127])
    * @return le réseau créé
    */
-  public Reseau createReseau(String nomReseau, Integer[] adresseReseau, int nbSwitch,
+  public Reseau createReseau(String nomReseau, Integer[] adresseReseau, int masque, int nbSwitch,
       int nbMachine) {
-    if (nbMachine < 1 || nbMachine > 128 || nbSwitch < 1 || nbSwitch > 10) {
-      return null;
-    }
-    if (adresseReseau.length != tailleAdresseIPV4) {
-      return null;
-    } else {
-      for (int i = 0; i < tailleAdresseIPV4; i++) {
-        if (adresseReseau[i] < 0 || adresseReseau[i] > 255) {
-          return null;
-        }
-      }
-    }
 
     int adressePremiereMachine = 0;
     Set<Switch> lesSwitchs = new HashSet<Switch>();
@@ -149,9 +88,8 @@ public class UsineReseau {
       adressePremiereMachine = nbMachine / nbSwitch;
     }
 
-    Reseau monReseau = new Reseau(nomReseau, creerAdresseReseau(), adressePasserelle, masqueCIDR,
+    Reseau monReseau = new Reseau(nomReseau, adresseReseau, adressePasserelle, masqueCIDR,
         lesMachines, lesSwitchs);
-    this.mesReseaux.add(monReseau);
 
     return monReseau;
   }
@@ -170,23 +108,9 @@ public class UsineReseau {
   }
 
   /**
-   * créer une instance d'UsineReseau si on en a pas déjà une.
-   *
-   * @return l'instance d'UsineReseau.
-   */
-  public UsineReseau getUsineReseau() {
-    if (monUsine == null) {
-      this.monUsine = new UsineReseau();
-      return monUsine;
-    } else {
-      return monUsine;
-    }
-  }
-
-  /**
    * créer une instance de ReseauUsine.
    */
-  private UsineReseau() {
+  public UsineReseau() {
     super();
   }
 

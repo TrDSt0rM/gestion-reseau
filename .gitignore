@@ -1,0 +1,10 @@
+# On ignore les fichiers d'Eclipse
+.settings/
+.classpath
+.project
+.checkstyle
+bin/
+*.class
+
+# On s'assure de ne PAS ignorer les librairies
+!lib/*.jar

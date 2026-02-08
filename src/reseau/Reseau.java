@@ -15,11 +15,6 @@ public class Reseau {
   private String nom;
 
   /**
-   * chaine de caractère qui représente l'adresse du réseau (255.255.255.1).
-   */
-  private String adresse;
-
-  /**
    * tableau contenant l'adresse IP du réseau.
    */
   private Integer[] adresseOctet;
@@ -52,12 +47,12 @@ public class Reseau {
     this.nom = nom;
   }
 
-  public String getAdresse() {
-    return adresse;
+  public Integer[] getAdresseOctet() {
+    return adresseOctet;
   }
-
-  public void setAdresse(String adresse) {
-    this.adresse = adresse;
+  
+  public void setAdresseOctet(Integer[] adresseOctet) {
+    this.adresseOctet = adresseOctet;
   }
 
   public Integer getPasserelle() {
@@ -84,6 +79,10 @@ public class Reseau {
     return lesSwitchs;
   }
 
+  public String getAdresseText() {
+    return addressToString();
+  }
+  
   /**
    * retourne notre adresse IP de réseau en chaîne de caractères.
    *
@@ -113,7 +112,6 @@ public class Reseau {
     super();
     this.nom = nom;
     this.adresseOctet = adresse;
-    this.adresse = addressToString();
     this.passerelle = passerelle;
     this.masqueSousReseau = masqueSousReseau;
     this.lesMachines = lesMachines;
