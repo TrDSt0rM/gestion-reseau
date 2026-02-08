@@ -69,6 +69,10 @@ public class Systeme implements Subject {
   public Reseau getCurrentReseau() {
     return this.currentReseau;
   }
+  
+  public void setCurrentReseau(Reseau currentReseau) {
+    this.currentReseau = currentReseau;
+  }
 
   /**
    * Constructeur de la classe.

@@ -7,7 +7,7 @@ import metier.Reseau;
 /**
  * Classe encapsulant le résultat de la création d'une liste de réseaux. Contient les réseaux créés
  * avec succès et les erreurs rencontrées.
- * 
+ *
  * @author alex.plociennik
  */
 public class ResultatCreation {
@@ -26,7 +26,7 @@ public class ResultatCreation {
 
   /**
    * Ajoute le réseau créé, peut être null.
-   * 
+   *
    * @param reseau le réseau à ajouter
    */
   public void ajouterReseau(Reseau reseau) {
@@ -35,7 +35,7 @@ public class ResultatCreation {
 
   /**
    * Ajoute la liste d'erreur recontrée lors de la lecture du JSON, peut être vide.
-   * 
+   *
    * @param lesErreurs l'erreur rencontrée
    * @param nomReseau le nom du réseau en erreur (peut être null)
    */

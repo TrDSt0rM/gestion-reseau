@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Classe de test unitaire pour la classe Switch.
- * 
+ *
  * @author alex.plociennik
  * @see metier.Switch
  */

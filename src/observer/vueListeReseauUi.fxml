@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="observer.VueListeReseaux"
+            prefHeight="500.0" prefWidth="300.0">      
+    <top>
+        <Label text="Liste de mes reseaux" 
+               style="-fx-font-size: 20px; -fx-font-weight: bold;">
+            <BorderPane.margin>
+                <Insets top="20" left="20" right="20" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <ListView fx:id="listeReseaux" onMouseClicked="#actionListeReseaux">
+            <BorderPane.margin>
+                <Insets left="20" right="20"/>
+            </BorderPane.margin>
+        </ListView>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="15" bottom="20" left="20" right="20"/>
+            </padding>
+            <Button fx:id="btnAjouter" text="Ajouter un reseau" onAction="#ajouterReseau"/>
+            <Button fx:id="btnVoirDetails" text="Voir les details" onAction="#voirDetails"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
