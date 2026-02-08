@@ -63,8 +63,8 @@ public class Machine implements Element {
   }
 
   @Override
-  public void applique(VisiteurElement unVisiteur) {
-    System.out.print("Machine " + this.getNom() + " : " + this.getNumeroIp());
+  public String applique(VisiteurElement unVisiteur) {
+    return unVisiteur.agitSur(this);
   }
   
 }

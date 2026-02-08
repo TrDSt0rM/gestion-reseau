@@ -3,8 +3,10 @@ package facade;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import mediateur.MediateurSysteme;
+import java.util.Set;
+import observer.Observer;
 import reseau.Reseau;
 import reseau.UsineListeReseau;
 import reseau.UsineReseau;
@@ -18,7 +20,7 @@ import visiteur.VisiteurElement;
  *
  * @author alex.plociennik
  */
-public class Systeme {
+public class Systeme implements Subject {
 
   public static Systeme monSysteme;
 
@@ -36,6 +38,17 @@ public class Systeme {
    * Instance d'UsineListeReseau pour utiliser les méthodes de la classe.
    */
   private UsineListeReseau usineListeReseau;
+  
+  /**
+   * Le réseau selectionné et/ou en cours de modification.
+   */
+  private Reseau currentReseau;
+  
+  
+  /**
+   * Liste contenant toutes les vues rattachées à la façade.
+   */
+  private Set<Observer> mesVues;
 
   /**
    * Renvoie une copie du set des réseaux.
@@ -55,6 +68,8 @@ public class Systeme {
     this.mesReseaux = new ArrayList<>(); // Initialiser la liste
     this.usineReseau = new UsineReseau(); // Initialiser l'usine
     this.usineListeReseau = new UsineListeReseau(usineReseau);
+    this.mesVues = new HashSet<Observer>(); // Initialisation de la liste des vues
+    this.currentReseau = null;
   }
 
   /**
@@ -92,6 +107,7 @@ public class Systeme {
     Reseau monReseau =
         usineReseau.createReseau(nomReseau, adresseReseau, masque, nbSwitch, nbMachine);
     if (VerifierReseau.verificationReseau(monReseau)) {
+      this.currentReseau = monReseau;
       return mesReseaux.add(monReseau);
     }
     return false;
@@ -112,6 +128,7 @@ public class Systeme {
       reseauVerifier.addAll(reseauxCrees);
       reseauVerifier.addAll(mesReseaux);
       if (VerifierReseau.verificationReseau(reseauVerifier)) {
+        this.currentReseau = reseauxCrees.get(0);
         return mesReseaux.addAll(reseauxCrees);
       }
       return false;
@@ -123,17 +140,6 @@ public class Systeme {
   }
 
   /**
-   * modifie l'adresse d'un réseau.
-   *
-   * @param ancienneAdresse l'ancienne adresse du réseau
-   * @param nouvelleAdresse la nouvelle adresse du réseau
-   * @return <code>true</code> si l'adresse du réseau a été modifiée, <code>false</code> sinon
-   */
-  /*public boolean modifierAdresseReseau(Integer[] ancienneAdresse, Integer[] nouvelleAdresse) {
-    return MediateurSysteme.modifierAdresseReseau(mesReseaux, ancienneAdresse, nouvelleAdresse);
-  }*/
-
-  /**
    * supprime un réseau à partir de son nom.
    *
    * @param nom le nom du réseau à supprimer
@@ -141,6 +147,23 @@ public class Systeme {
    */
   public boolean retirerReseau(String nom) {
     return mesReseaux.removeIf(r -> r.getNom().equals(nom));
+  }
+
+  @Override
+  public void attach(Observer observer) {
+    mesVues.add(observer);
+  }
+
+  @Override
+  public void detach(Observer observer) {
+    mesVues.remove(observer);
+  }
+
+  @Override
+  public void Notify() {
+    for (Observer vue : mesVues) {
+      vue.update();
+    }
   }
 
 }

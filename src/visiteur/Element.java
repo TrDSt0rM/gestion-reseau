@@ -19,6 +19,6 @@ public interface Element {
    * @param unVisiteur le visiteur qui va effectuer une opération sur cet élément
    * @throws NullPointerException si unVisiteur est null
    */
-  public void applique(VisiteurElement unVisiteur);
+  public String applique(VisiteurElement unVisiteur);
 
 }

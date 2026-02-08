@@ -22,6 +22,9 @@ public class Switch implements Element {
    */
   private boolean estManage;
 
+  /**
+   * l'ensemble des machines connectées au switch.
+   */
   private Set<Machine> lesMachines;
 
   public Integer getNumeroIp() {
@@ -72,8 +75,8 @@ public class Switch implements Element {
   }
 
   @Override
-  public void applique(VisiteurElement unVisiteur) {
-    System.out.println("Switch " + this.getNumeroIp());
+  public String applique(VisiteurElement unVisiteur) {
+    return unVisiteur.agitSur(this);
   }
 
 }

@@ -56,3 +56,15 @@ public class MediateurSysteme {
     return false;
   }
 }
+
+// code temporaire provenant de façade
+/**
+ * modifie l'adresse d'un réseau.
+ *
+ * @param ancienneAdresse l'ancienne adresse du réseau
+ * @param nouvelleAdresse la nouvelle adresse du réseau
+ * @return <code>true</code> si l'adresse du réseau a été modifiée, <code>false</code> sinon
+ */
+public boolean modifierAdresseReseau(Integer[] ancienneAdresse, Integer[] nouvelleAdresse) {
+  return MediateurSysteme.modifierAdresseReseau(mesReseaux, ancienneAdresse, nouvelleAdresse);
+}

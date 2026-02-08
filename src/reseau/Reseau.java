@@ -2,8 +2,6 @@ package reseau;
 
 import java.util.List;
 import java.util.Set;
-import observer.Observer;
-import observer.Subject;
 import visiteur.Element;
 import visiteur.VisiteurElement;
 
@@ -12,7 +10,7 @@ import visiteur.VisiteurElement;
  *
  * @author alex.plociennik
  */
-public class Reseau implements Element, Subject {
+public class Reseau implements Element {
 
   /**
    * le nom du réseau.
@@ -124,27 +122,8 @@ public class Reseau implements Element, Subject {
   }
 
   @Override
-  public void applique(VisiteurElement unVisiteur) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void attach(Observer observer) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void detach(Observer observer) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void Notify() {
-    // TODO Auto-generated method stub
-    
+  public String applique(VisiteurElement unVisiteur) {
+    return unVisiteur.agitSur(this);
   }
 
 }

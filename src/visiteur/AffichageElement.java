@@ -22,24 +22,25 @@ import reseau.Switch;
 public class AffichageElement implements VisiteurElement {
 
   @Override
-  public void agitSur(Switch unSwitch) {
-    System.out.println("nom: " + unSwitch.getNumeroIp());
+  public String agitSur(Switch unSwitch) {
+    return "Switch " + unSwitch.getNumeroIp();
   }
 
   @Override
-  public void agitSur(Machine uneMachine) {
-    System.out.println("nom: " + uneMachine.getNom());
+  public String agitSur(Machine uneMachine) {
+    return "Machine " + uneMachine.getNom() + " : " + uneMachine.getNumeroIp();
   }
 
   @Override
-  public void agitSur(Reseau unReseau) {
-    System.out.println("\nLe Reseau " + unReseau.getNom() + " : ");
+  public String agitSur(Reseau unReseau) {
+    String chaineRetour = "";
+    chaineRetour += "\nLe Reseau " + unReseau.getNom() + " : \n";
     for (Machine uneMachine : unReseau.getLesMachines()) {
-      uneMachine.applique(this);
-      System.out.print(" connecté au ");
-      uneMachine.getLeSwitch().applique(this);
+      chaineRetour += "  "; // pour faire une indentation lors de l'affichage de 2
+      chaineRetour += uneMachine.applique(this) + " connectée au ";
+      chaineRetour += uneMachine.getLeSwitch().applique(this) + "\n";
     }
-    System.out.println("fin");
+    return chaineRetour;
   }
 
   /**
